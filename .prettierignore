@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.env
+*.db
+*.db-journal
+package-lock.json
+package.json
+prisma/migrations
+coverage

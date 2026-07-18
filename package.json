@@ -1,26 +1,49 @@
 {
-  "name": "temp_next",
+  "name": "feedbackflow",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "prisma db seed"
   },
   "dependencies": {
-    "react": "^18",
-    "react-dom": "^18",
-    "next": "14.2.5"
+    "@hookform/resolvers": "^3.9.0",
+    "@prisma/client": "5.18.0",
+    "@tanstack/react-query": "5.51.23",
+    "bcryptjs": "2.4.3",
+    "jsonwebtoken": "9.0.2",
+    "lucide-react": "0.331.0",
+    "next": "14.2.5",
+    "pino": "9.3.2",
+    "pino-pretty": "11.2.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hook-form": "7.52.2",
+    "sentiment": "5.0.2",
+    "zod": "3.23.8"
   },
   "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.5"
+    "@types/bcryptjs": "2.4.6",
+    "@types/jsonwebtoken": "9.0.5",
+    "@types/node": "20.11.20",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5",
+    "postcss": "8.4.41",
+    "prisma": "5.18.0",
+    "tailwindcss": "3.4.10",
+    "ts-node": "10.9.2",
+    "typescript": "5.5.4",
+    "vitest": "2.0.5"
+  },
+  "prisma": {
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
   }
 }

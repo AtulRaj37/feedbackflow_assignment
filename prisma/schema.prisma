@@ -1,0 +1,61 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum FeedbackStatus {
+  INBOX
+  TRIAGED
+  IN_PROGRESS
+  RESOLVED
+  ARCHIVED
+}
+
+model Admin {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  notes        Note[]
+}
+
+model Feedback {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  category       String         
+  title          String         
+  comment        String         
+  rating         Int            
+  sentimentScore Float          
+  sentimentLabel String         
+  urgencyScore   Int            
+  status         FeedbackStatus @default(INBOX)
+  reporterName   String?        
+  reporterEmail  String?        
+  clientIp       String?        
+  userAgent      String?        
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  notes          Note[]
+
+  @@index([status])
+  @@index([category])
+  @@index([sentimentLabel])
+}
+
+model Note {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  feedbackId String   @db.Uuid
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  adminId    String   @db.Uuid
+  admin      Admin    @relation(fields: [adminId], references: [id])
+  content    String   
+  createdAt  DateTime @default(now())
+
+  @@index([feedbackId])
+  @@index([adminId])
+}

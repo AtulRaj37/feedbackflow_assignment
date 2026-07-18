@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+*.db
+prisma/migrations
+coverage
+frontend/vite-env.d.ts
