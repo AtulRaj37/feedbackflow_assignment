@@ -30,19 +30,19 @@ export async function GET(request: NextRequest) {
   <header class="border-b border-zinc-800 pb-8 mb-12">
     <div class="text-xs text-zinc-500 font-mono tracking-wider mb-2">FEEDBACKFLOW</div>
     <h1 class="text-4xl font-bold tracking-tight text-white mb-2">API Reference Spec</h1>
-    <p class="text-zinc-400">Production-ready feedback intelligence platform endpoints for customer voice triaging and analytics.</p>
+    <p class="text-zinc-400">Internal APIs for managing and tracking customer feedback.</p>
   </header>
 
   <main class="space-y-12">
     <!-- Sec: Overview -->
     <section class="space-y-4">
       <h2 class="text-2xl font-semibold text-white">Security & Headers</h2>
-      <p class="text-sm text-zinc-400">Admin routes are guarded. Authenticate using the login route to receive a secure, HTTPOnly cookie named <code class="bg-zinc-900 text-zinc-300 px-1 py-0.5 rounded text-xs">feedbackflow_session</code>. All APIs return standard JSON envelopes.</p>
+      <p class="text-sm text-zinc-400">Admin endpoints require a valid session. Use the login endpoint to get an HTTPOnly session cookie. All endpoints return data in a standard JSON format.</p>
     </section>
 
     <!-- Envelopes -->
     <section class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 space-y-4">
-      <h3 class="text-sm font-semibold text-zinc-300 tracking-wider font-mono">STANDARD ENVELOPE SHAPE</h3>
+      <h3 class="text-sm font-semibold text-zinc-300 tracking-wider font-mono">STANDARD RESPONSE FORMAT</h3>
       <div class="grid md:grid-cols-2 gap-6">
         <div>
           <div class="text-xs text-green-400 font-mono mb-2">Success Response</div>
@@ -73,7 +73,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Public | Rate-Limited</span>
           </div>
           <div class="p-4 space-y-3">
-            <p class="text-sm text-zinc-400">Verifies credentials and drops a secure, HTTPOnly cookie.</p>
+            <p class="text-sm text-zinc-400">Checks admin credentials and sets a secure session cookie.</p>
             <div class="text-xs text-zinc-500 font-mono font-semibold">REQUEST BODY:</div>
             <pre class="bg-black p-3 rounded text-xs text-zinc-400">{\n  "username": "admin@feedbackflow.dev",\n  "password": "admin123"\n}</pre>
           </div>
@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Public</span>
           </div>
           <div class="p-4 space-y-2">
-            <p class="text-sm text-zinc-400">Clears the active administrative session token cookie immediately.</p>
+            <p class="text-sm text-zinc-400">Logs out the admin by clearing the session cookie.</p>
           </div>
         </div>
       </div>
@@ -108,7 +108,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Public | Rate-Limited</span>
           </div>
           <div class="p-4 space-y-3">
-            <p class="text-sm text-zinc-400">Submits feedback, triggers sentiment analyzer, calculates urgency scoring, and fires SSE alerts.</p>
+            <p class="text-sm text-zinc-400">Saves a new customer feedback ticket and broadcasts a real-time update.</p>
             <div class="text-xs text-zinc-500 font-mono font-semibold">REQUEST BODY:</div>
             <pre class="bg-black p-3 rounded text-xs text-zinc-400">{\n  "category": "bug" | "feature" | "inquiry" | "other",\n  "comment": "Comment string at least 10 chars...",\n  "rating": 1-5,\n  "reporterEmail": "user@example.com" (optional)\n}</pre>
           </div>
@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Admin Only</span>
           </div>
           <div class="p-4 space-y-3">
-            <p class="text-sm text-zinc-400">Queries the paginated triage feedback queue, ordered by inbox priority and urgency score descending.</p>
+            <p class="text-sm text-zinc-400">Fetches a paginated list of feedback tickets, sorted by urgency.</p>
             <div class="text-xs text-zinc-500 font-mono font-semibold">QUERY PARAMETERS:</div>
             <ul class="text-xs text-zinc-400 list-disc list-inside space-y-1">
               <li><code class="text-zinc-200 font-mono">page</code>: Page index (default: 1)</li>
@@ -147,7 +147,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Admin Only</span>
           </div>
           <div class="p-4 space-y-2">
-            <p class="text-sm text-zinc-400">Fetches details of a specific feedback ticket, including its full audit notes timeline.</p>
+            <p class="text-sm text-zinc-400">Gets a single ticket's details and all of its internal notes.</p>
           </div>
         </div>
 
@@ -161,7 +161,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Admin Only</span>
           </div>
           <div class="p-4 space-y-3">
-            <p class="text-sm text-zinc-400">Updates the status flag of a ticket inside the triage workflow.</p>
+            <p class="text-sm text-zinc-400">Updates the status of a specific ticket (e.g. marking it as resolved).</p>
             <div class="text-xs text-zinc-500 font-mono font-semibold">REQUEST BODY:</div>
             <pre class="bg-black p-3 rounded text-xs text-zinc-400">{\n  "status": "INBOX" | "TRIAGED" | "IN_PROGRESS" | "RESOLVED" | "ARCHIVED"\n}</pre>
           </div>
@@ -177,7 +177,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Admin Only</span>
           </div>
           <div class="p-4 space-y-3">
-            <p class="text-sm text-zinc-400">Logs an internal note connected to the feedback, automatically binding the writing admin ID.</p>
+            <p class="text-sm text-zinc-400">Adds an internal admin note to a specific ticket.</p>
             <div class="text-xs text-zinc-500 font-mono font-semibold">REQUEST BODY:</div>
             <pre class="bg-black p-3 rounded text-xs text-zinc-400">{\n  "content": "Note string content up to 1000 characters..."\n}</pre>
           </div>
@@ -198,7 +198,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Public</span>
           </div>
           <div class="p-4 space-y-2">
-            <p class="text-sm text-zinc-400">Checks system vitals including PostgreSQL database ping, memory usage, and node runtime uptime.</p>
+            <p class="text-sm text-zinc-400">Returns server health, memory stats, and database connection status.</p>
           </div>
         </div>
 
@@ -212,7 +212,7 @@ export async function GET(request: NextRequest) {
             <span class="text-xs text-zinc-500 font-mono">Admin Only</span>
           </div>
           <div class="p-4 space-y-2">
-            <p class="text-sm text-zinc-400">Server-Sent Events connection pipe. Streams real-time notifications about incoming and updated feedback items directly to the admin dashboard.</p>
+            <p class="text-sm text-zinc-400">An SSE endpoint that pushes live ticket updates to the admin dashboard.</p>
           </div>
         </div>
       </div>
