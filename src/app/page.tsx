@@ -254,7 +254,7 @@ export default function PublicFeedbackPage() {
           <div className="w-full max-w-xl mx-auto bg-white border border-gray-200 p-4 md:p-5 rounded-[1.25rem] shadow-2xl animate-scale-up relative z-20">
             <div className="mb-4 space-y-1 border-b border-gray-100 pb-3">
               <h2 className="text-xl font-black text-black" style={{ fontFamily: '"Elms Sans", sans-serif' }}>Submit Feedback</h2>
-              <p className="text-xs text-gray-600 font-medium">Describe the issue or feature you'd like to see. We read every submission.</p>
+              <p className="text-xs text-gray-600 font-medium">Describe the issue or feature you&apos;d like to see. We read every submission.</p>
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
